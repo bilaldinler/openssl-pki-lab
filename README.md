@@ -24,7 +24,6 @@ Root CA -> Intermediate CA -> Server Certificate (`app.bilalpkilab.local`)
 
 \- Revoked the server certificate, generated a CRL (`intermediate-crl.pem`), and tested the revocation check
 
-\- Added `.gitignore` to keep private keys (`\*.key`) out of the repository
 
 
 
@@ -98,3 +97,8 @@ openssl verify -CAfile root-ca.pem -untrusted intermediate-ca.pem -CRLfile inter
 
 Output: `error 23 at 0 depth lookup: certificate revoked`
 
+
+## Notes
+- Used a two-tier hierarchy so the Root CA only signs the Intermediate CA; in a real deployment this lets the Root key stay offline, while day-to-day issuance is done by the Intermediate CA.
+- Set `basicConstraints` with `pathlen:0` on the Intermediate CA to prevent it from signing additional sub-CAs.
+- Kept all private keys (`*.key`) out of the repository via `.gitignore`.
