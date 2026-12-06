@@ -1,4 +1,4 @@
-\# OpenSSL PKI Lab
+# OpenSSL PKI Lab
 
 
 
@@ -6,13 +6,13 @@ A practice project to learn how a two-tier PKI (Public Key Infrastructure) works
 
 
 
-\## Structure
+## Structure
 
 Root CA -> Intermediate CA -> Server Certificate (`app.bilalpkilab.local`)
 
 
 
-\## What I did
+## What I did
 
 \- Created a self-signed Root CA (`root-ca.pem`)
 
@@ -28,11 +28,11 @@ Root CA -> Intermediate CA -> Server Certificate (`app.bilalpkilab.local`)
 
 
 
-\## Commands Used
+## Commands Used
 
 
 
-\### 1. Root CA
+### 1. Root CA
 
 ```
 
@@ -44,7 +44,7 @@ openssl req -x509 -sha256 -days 3650 -key root-ca.key -config root-ca.conf -out 
 
 
 
-\### 2. Intermediate CA
+### 2. Intermediate CA
 
 ```
 
@@ -58,7 +58,7 @@ openssl x509 -req -in intermediate-ca.csr -CA root-ca.pem -CAkey root-ca.key -CA
 
 
 
-\### 3. Server Certificate
+### 3. Server Certificate
 
 ```
 
@@ -72,7 +72,7 @@ openssl x509 -req -in server.csr -CA intermediate-ca.pem -CAkey intermediate-ca.
 
 
 
-\### 4. Chain Verification
+### 4. Chain Verification
 
 ```
 
@@ -84,7 +84,7 @@ Output: `server.pem: OK`
 
 
 
-\### 5. Revocation \& CRL Check
+### 5. Revocation \& CRL Check
 
 ```
 
