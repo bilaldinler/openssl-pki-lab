@@ -1,0 +1,7 @@
+# Private keys must never be committed to version control
+*.key
+
+# OpenSSL internal state/backup files
+*.srl
+*.old
+index.txt.attr*
