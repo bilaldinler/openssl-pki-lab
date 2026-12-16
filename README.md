@@ -51,7 +51,7 @@ openssl genrsa -out intermediate-ca.key 2048
 
 openssl req -new -sha256 -key intermediate-ca.key -config intermediate-ca.conf -out intermediate-ca.csr
 
-openssl x509 -req -in intermediate-ca.csr -CA root-ca.pem -CAkey root-ca.key -CAcreateserial -out intermediate-ca.pem -days 1825 -sha256 -extfile intermediate-ca.conf -extensions v3\_intermediate\_ca
+openssl x509 -req -in intermediate-ca.csr -CA root-ca.pem -CAkey root-ca.key -CAcreateserial -out intermediate-ca.pem -days 1825 -sha256 -extfile intermediate-ca.conf -extensions v3_intermediate_ca
 
 ```
 
@@ -65,7 +65,7 @@ openssl genrsa -out server.key 2048
 
 openssl req -new -sha256 -key server.key -config server.conf -out server.csr
 
-openssl x509 -req -in server.csr -CA intermediate-ca.pem -CAkey intermediate-ca.key -CAcreateserial -out server.pem -days 365 -sha256 -extfile server.conf -extensions v3\_server
+openssl x509 -req -in server.csr -CA intermediate-ca.pem -CAkey intermediate-ca.key -CAcreateserial -out server.pem -days 365 -sha256 -extfile server.conf -extensions v3_server
 
 ```
 
@@ -91,7 +91,7 @@ openssl ca -config crl.conf -revoke server.pem
 
 openssl ca -config crl.conf -gencrl -out intermediate-crl.pem
 
-openssl verify -CAfile root-ca.pem -untrusted intermediate-ca.pem -CRLfile intermediate-crl.pem -crl\_check server.pem
+openssl verify -CAfile root-ca.pem -untrusted intermediate-ca.pem -CRLfile intermediate-crl.pem -crl_check server.pem
 
 ```
 
